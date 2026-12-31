@@ -38,13 +38,30 @@ body{
 }
 @keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
 .moon{
- position:fixed;right:8%;top:45px;width:78px;height:78px;
- border-radius:50%;background:#fff2c8;
- box-shadow:0 0 25px #fff1c888,0 0 75px #b9a9ff55;
- z-index:0;pointer-events:none;
+ position:fixed;
+ right:8%;
+ top:45px;
+ width:88px;
+ height:88px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fffdf0,#f8e8c2 65%,#e8c9ff);
+ box-shadow:
+  0 0 25px #fff4d8,
+  0 0 60px #f5d6ff,
+  0 0 110px #b68aff88;
+ z-index:0;
+ pointer-events:none;
 }
-.moon:after{content:"";position:absolute;top:-9px;left:22px;width:76px;height:76px;
- border-radius:50%;background:#11132d}
+.moon:after{
+ content:"";
+ position:absolute;
+ top:-10px;
+ left:25px;
+ width:85px;
+ height:85px;
+ border-radius:50%;
+ background:#08091d;
+}
 .petal{position:fixed;top:-30px;z-index:0;pointer-events:none;
  color:#ffc5e5;animation:fall 14s linear infinite;opacity:.65}
 @keyframes fall{to{transform:translate(80px,110vh) rotate(500deg)}}
