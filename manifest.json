@@ -1,0 +1,20 @@
+
+{
+  "name": "My Daily HQ",
+  "short_name": "Daily HQ",
+  "description": "Your plans. Your progress. Your future.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070817",
+  "theme_color": "#38245f",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
