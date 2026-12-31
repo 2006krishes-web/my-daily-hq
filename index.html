@@ -4,8 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d22">
+<meta name="theme-color" content="#38245f">
 <title>My Daily HQ</title>
+  <link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon.png">
 <style>
 :root {
   --bg:#070817;
@@ -558,6 +560,13 @@ function makeStars(){
 }
 makeStars();
 renderAll();
+  if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('My Daily HQ is ready'))
+      .catch(error => console.error('Service Worker error:', error));
+  });
+    }
 </script>
 </body>
 </html>
