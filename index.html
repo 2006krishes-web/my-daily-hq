@@ -29,7 +29,13 @@ body{
  overflow-x:hidden;
 }
 #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s infinite alternate}
+.star{
+ position:absolute;
+ background:#fff;
+ border-radius:50%;
+ box-shadow:0 0 5px #fff,0 0 12px #c9a5ff,0 0 20px #a77bff;
+ animation:twinkle 3s infinite alternate;
+}
 @keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
 .moon{
  position:fixed;right:8%;top:45px;width:78px;height:78px;
