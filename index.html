@@ -434,8 +434,7 @@ function renderGoals(){
   name.append(input,val);
   const bar=document.createElement('div');bar.className='goal-bar';
   const fill=document.createElement('div');fill.cl
-   
-assName='goal-fill';fill.style.width=g.value+'%';bar.append(fill);
+   assName='goal-fill';fill.style.width=g.value+'%';bar.append(fill);
   const controls=document.createElement('div');controls.className='goal-controls';
   const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=100;slider.value=g.value;
   slider.addEventListener('input',()=>{
