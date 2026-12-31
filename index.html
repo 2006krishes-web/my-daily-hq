@@ -434,3 +434,86 @@ function renderGoals(){
   name.append(input,val);
   const bar=document.createElement('div');bar.className='goal-bar';
   const fill=document.createElement('div');fill.cl
+   
+assName='goal-fill';fill.style.width=g.value+'%';bar.append(fill);
+  const controls=document.createElement('div');controls.className='goal-controls';
+  const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=100;slider.value=g.value;
+  slider.addEventListener('input',()=>{
+   g.value=Number(slider.value);val.textContent=g.value+'%';fill.style.width=g.value+'%';save()
+  });
+  const remove=document.createElement('button');remove.textContent='×';remove.title='Remove goal';
+  remove.addEventListener('click',()=>{goals.splice(i,1);save();renderGoals()});
+  controls.append(slider,remove);
+  wrap.append(name,bar,controls);$('goals').append(wrap);
+ });
+}
+function renderJournal(){
+ $('journal').value=dataFor(selected).journal||'';
+ $('journalStatus').textContent='Saved automatically on this device.';
+}
+$('journal').addEventListener('input',()=>{
+ const key=dateKey(selected);
+ if(!db[key])db[key]={checks:{},journal:''};
+ db[key].journal=$('journal').value;save();
+ $('journalStatus').textContent='Saved ✓';
+});
+function renderAll(){
+ $('todayText').textContent=today.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ renderTasks();renderStats();renderCalendar();renderGoals();renderJournal();
+}
+$('selectedDate').addEventListener('change',e=>{
+ if(!e.target.value)return;
+ const d=parseDate(e.target.value);
+ if(d>today){toast('Future dates cannot be selected');return}
+ selected=d;calendarMonth=new Date(d.getFullYear(),d.getMonth(),1);renderAll();
+});
+$('prevDay').addEventListener('click',()=>{
+ selected.setDate(selected.getDate()-1);
+ calendarMonth=new Date(selected.getFullYear(),selected.getMonth(),1);
+ renderAll();
+});
+$('nextDay').addEventListener('click',()=>{
+ if(selected<today){
+  selected.setDate(selected.getDate()+1);
+  calendarMonth=new Date(selected.getFullYear(),selected.getMonth(),1);
+  renderAll();
+ }
+});
+$('todayBtn').addEventListener('click',()=>{
+ selected=new Date(today);
+ calendarMonth=new Date(today.getFullYear(),today.getMonth(),1);
+ renderAll();
+});
+$('prevMonth').addEventListener('click',()=>{
+ calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar();
+});
+$('nextMonth').addEventListener('click',()=>{
+ const next=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);
+ if(next<=today){calendarMonth=next;renderCalendar()}
+});
+document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{
+ period=b.dataset.period;
+ document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));
+ renderStats();
+}));
+$('addGoal').addEventListener('click',()=>{
+ goals.push({name:'New goal',value:0});save();renderGoals();
+});
+function makeStars(){
+ const sky=$('sky');
+ for(let i=0;i<100;i++){
+  const s=document.createElement('i');s.className='star';
+  const size=Math.random()*2.5+1;
+  s.style.width=size+'px';s.style.height=size+'px';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*4+'s';
+  s.style.animationDuration=(2+Math.random()*3)+'s';
+  sky.append(s);
+ }
+}
+makeStars();
+renderAll();
+</script>
+</body>
+</html>
+
