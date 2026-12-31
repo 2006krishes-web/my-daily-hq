@@ -1,11 +1,13 @@
 
-const CACHE_NAME = "my-daily-hq-v1";
+const CACHE_NAME = "my-daily-hq-v2";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon.png"
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
