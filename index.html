@@ -62,8 +62,19 @@ body{
  border-radius:50%;
  background:#08091d;
 }
-.petal{position:fixed;top:-30px;z-index:0;pointer-events:none;
- color:#ffc5e5;animation:fall 14s linear infinite;opacity:.65}
+.petal{
+ position:fixed;
+ top:-30px;
+ z-index:0;
+ pointer-events:none;
+ color:#ff9acb;
+ text-shadow:
+  0 0 6px #ff69b4,
+  0 0 14px #ff8acb,
+  0 0 24px #e879c5;
+ animation:fall 14s linear infinite;
+ opacity:.9;
+}
 @keyframes fall{to{transform:translate(80px,110vh) rotate(500deg)}}
 .container{position:relative;z-index:1;width:min(1100px,94%);margin:auto;padding:25px 0 60px}
 header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
